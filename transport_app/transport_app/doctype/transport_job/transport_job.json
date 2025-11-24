@@ -1,0 +1,312 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2025-11-13 15:08:19.958187",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_opfx",
+  "naming_series",
+  "job_date",
+  "column_break_fvqt",
+  "status",
+  "company",
+  "transport_details_section",
+  "transporter",
+  "driver_name",
+  "measurement_type",
+  "column_break_gupu",
+  "vehicle_no",
+  "transport_date",
+  "weight_ton",
+  "distance_km",
+  "customer_section_section",
+  "customer",
+  "delivery_date",
+  "transportation_section_section",
+  "from_location",
+  "route",
+  "column_break_v1m6",
+  "to_location",
+  "financial_details_section",
+  "purchase_rate",
+  "purchase_based_on_uom",
+  "purchase_quantity",
+  "purchase_invoice",
+  "purchase_amount",
+  "profit_amount",
+  "payment_status",
+  "column_break_epax",
+  "sales_rate",
+  "sales_based_on_uom",
+  "sales_qty",
+  "sales_invoice",
+  "sales_amount",
+  "amount_charged",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_opfx",
+   "fieldtype": "Section Break",
+   "label": "Basic information"
+  },
+  {
+   "default": "TJ-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Autocomplete",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Naming Series",
+   "options": "TJ-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "job_date",
+   "fieldtype": "Date",
+   "in_standard_filter": 1,
+   "label": "Job Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_fvqt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Status",
+   "options": "Draft\nIn Transit\nCompleted\nBilled\nCancelled"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "transport_details_section",
+   "fieldtype": "Section Break",
+   "label": "Transport Details"
+  },
+  {
+   "fieldname": "transporter",
+   "fieldtype": "Link",
+   "label": "Transporter",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Link",
+   "label": "Driver Name",
+   "options": "Driver"
+  },
+  {
+   "fieldname": "measurement_type",
+   "fieldtype": "Select",
+   "label": "Measurment Type",
+   "options": "Distance (km)\nWeight (ton)"
+  },
+  {
+   "fieldname": "column_break_gupu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vehicle_no",
+   "fieldtype": "Link",
+   "label": "Vehicle Number",
+   "options": "Vehicle"
+  },
+  {
+   "fieldname": "transport_date",
+   "fieldtype": "Date",
+   "label": "Transport Date"
+  },
+  {
+   "depends_on": "eval:doc.measurement_type == \"Weight (ton)\"\n",
+   "fieldname": "weight_ton",
+   "fieldtype": "Float",
+   "label": "Weight (ton)",
+   "mandatory_depends_on": "eval:doc.measurement_type == \"Weight (ton)\"\n"
+  },
+  {
+   "depends_on": "eval:doc.measurement_type == \"Distance (km)\"\n",
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance (km)",
+   "mandatory_depends_on": "eval:doc.measurement_type == \"Distance (km)\"\n"
+  },
+  {
+   "fieldname": "customer_section_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Section"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "label": "Delivery Date"
+  },
+  {
+   "fieldname": "transportation_section_section",
+   "fieldtype": "Section Break",
+   "label": "Transportation Section"
+  },
+  {
+   "fieldname": "from_location",
+   "fieldtype": "Data",
+   "label": "From Location"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Route",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_v1m6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "to_location",
+   "fieldtype": "Data",
+   "label": "To Location"
+  },
+  {
+   "fieldname": "financial_details_section",
+   "fieldtype": "Section Break",
+   "label": "Financial Details"
+  },
+  {
+   "fieldname": "purchase_rate",
+   "fieldtype": "Currency",
+   "label": "Purchase Rate"
+  },
+  {
+   "fieldname": "purchase_based_on_uom",
+   "fieldtype": "Link",
+   "label": "Purchase Based On UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "purchase_quantity",
+   "fieldtype": "Float",
+   "label": "Purchase Quantity"
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Purchase Invoice",
+   "options": "Purchase Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_amount",
+   "fieldtype": "Currency",
+   "label": "Purchase Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "profit_amount",
+   "fieldtype": "Currency",
+   "label": "Profit Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Payment Status",
+   "options": "Not Billed\nBilled\nPaid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_epax",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sales_rate",
+   "fieldtype": "Currency",
+   "label": "Sales Rate"
+  },
+  {
+   "fieldname": "sales_based_on_uom",
+   "fieldtype": "Link",
+   "label": "Sales Based On UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "sales_qty",
+   "fieldtype": "Float",
+   "label": "Sales Quantity"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_amount",
+   "fieldtype": "Currency",
+   "label": "Sales Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_charged",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Amount Charged",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Transport Job",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-11-24 12:23:56.309203",
+ "modified_by": "Administrator",
+ "module": "Transport App",
+ "name": "Transport Job",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
