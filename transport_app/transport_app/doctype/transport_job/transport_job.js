@@ -129,7 +129,7 @@ frappe.ui.form.on('Transport Job', {
                 // show create button
                 frm.add_custom_button("Generate Sales Invoice", () => {
                     frappe.call({
-                        method: 'sbw_logistics.sbw_logistics.doctype.transport_job.transport_job.create_sales_invoice_from_ui',
+                        method: 'transport_app.transport_app.doctype.transport_job.transport_job.create_sales_invoice_from_ui',
                         args: { transport_job: frm.doc.name },
                         freeze: true,
                         callback: function(r) {
@@ -158,7 +158,7 @@ frappe.ui.form.on('Transport Job', {
                 // show create button
                 frm.add_custom_button("Generate Purchase Invoice", () => {
                     frappe.call({
-                        method: 'sbw_logistics.sbw_logistics.doctype.transport_job.transport_job.create_purchase_invoice_from_ui',
+                        method: 'transport_app.transport_app.doctype.transport_job.transport_job.create_purchase_invoice_from_ui',
                         args: { transport_job: frm.doc.name },
                         freeze: true,
                         callback: function(r) {
