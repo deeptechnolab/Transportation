@@ -92,6 +92,14 @@ frappe.ui.form.on('Transport Job', {
     },
 
     refresh: function(frm) {
+        frm.set_query("transporter", function() {
+            return {
+                filters: {
+                    is_transporter: 1
+                }
+            };
+        });
+
         // Auto-set default job_date for new entries
         if (frm.is_new() && !frm.doc.job_date) {
             frm.set_value("job_date", frappe.datetime.nowdate());
@@ -135,8 +143,10 @@ frappe.ui.form.on('Transport Job', {
                         callback: function(r) {
                             if (!r.exc) {
                                 frm.set_value('sales_invoice', r.message);
-                                frm.save();
+                                frm.refresh_field('sales_invoice');
+                                // frm.save();
                                 frappe.show_alert('Sales Invoice created: ' + r.message);
+                                frm.reload_doc(); // Refresh form
                             }
                         }
                     });
@@ -164,8 +174,10 @@ frappe.ui.form.on('Transport Job', {
                         callback: function(r) {
                             if (!r.exc) {
                                 frm.set_value('purchase_invoice', r.message);
-                                frm.save();
+                                frm.refresh_field('sales_invoice');
+                                // frm.save();
                                 frappe.show_alert('Purchase Invoice created: ' + r.message);
+                                frm.reload_doc(); // Refresh form
                             }
                         }
                     });
